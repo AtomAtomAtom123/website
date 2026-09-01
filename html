@@ -2,257 +2,1180 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Tab</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Private Browser</title>
 
   <style>
+    /* =========================================================
+       RESET
+    ========================================================= */
+
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
+      width: 100%;
+      height: 100%;
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: white;
-      min-height: 100vh;
+      overflow: hidden;
     }
 
-    /* Login screen */
+    body {
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      color: #ffffff;
+      background: #09090b;
+    }
+
+
+    /* =========================================================
+       LOGIN SCREEN
+    ========================================================= */
+
     #login {
       position: fixed;
       inset: 0;
+
       display: flex;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      background: #111;
+      justify-content: center;
+
+      padding: 20px;
+
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          #24242a 0%,
+          #121216 35%,
+          #09090b 75%
+        );
     }
 
     .login-box {
-      width: 90%;
-      max-width: 450px;
-      padding: 30px;
-      background: #1c1c1c;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 430px;
+
+      padding: 36px;
+
+      text-align: center;
+
+      background: rgba(25, 25, 29, 0.96);
+
+      border: 1px solid #35353b;
+      border-radius: 20px;
+
+      box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.65);
+
+      backdrop-filter: blur(15px);
     }
 
-    .login-box h2 {
-      margin-top: 0;
-      margin-bottom: 20px;
+    .login-icon {
+      width: 65px;
+      height: 65px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin: 0 auto 20px;
+
+      font-size: 28px;
+
+      background: #242429;
+
+      border: 1px solid #3b3b42;
+      border-radius: 50%;
     }
 
-    input {
-      padding: 12px;
-      font-size: 16px;
-      border-radius: 6px;
-      border: none;
-      outline: none;
+    .login-box h1 {
+      margin: 0 0 8px;
+
+      font-size: 27px;
+      font-weight: 600;
+    }
+
+    .login-box p {
+      margin: 0 0 25px;
+
+      color: #92929b;
+      font-size: 14px;
+    }
+
+    .login-form {
+      display: flex;
+      gap: 8px;
     }
 
     #password {
-      width: 65%;
-      margin-right: 5px;
+      flex: 1;
+      min-width: 0;
+
+      height: 46px;
+
+      padding: 0 15px;
+
+      color: #fff;
+      background: #111114;
+
+      border: 1px solid #3b3b42;
+      border-radius: 9px;
+
+      outline: none;
+
+      font-size: 15px;
+
+      transition: border-color 0.2s,
+                  box-shadow 0.2s;
     }
 
-    button {
-      padding: 12px 18px;
-      font-size: 16px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
+    #password::placeholder {
+      color: #707078;
+    }
+
+    #password:focus {
+      border-color: #4caf50;
+
+      box-shadow:
+        0 0 0 3px rgba(76, 175, 80, 0.12);
+    }
+
+    .login-button {
+      height: 46px;
+
+      padding: 0 20px;
+
+      color: #fff;
       background: #4caf50;
-      color: white;
+
+      border: none;
+      border-radius: 9px;
+
+      font-size: 15px;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s,
+        transform 0.2s;
     }
 
-    button:hover {
+    .login-button:hover {
       background: #43a047;
+      transform: translateY(-1px);
+    }
+
+    .login-button:active {
+      transform: translateY(0);
     }
 
     #error {
-      color: #ff5555;
-      margin-top: 12px;
       min-height: 20px;
+
+      margin-top: 14px;
+
+      color: #ff6565;
+
+      font-size: 14px;
     }
 
-    /* Website screen */
+
+    /* =========================================================
+       MAIN WEBSITE
+    ========================================================= */
+
     #website {
-      display: none;
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #111;
+
+      display: none;
+
+      background: #09090b;
     }
 
-    /* URL bar */
+
+    /* =========================================================
+       TOOLBAR
+    ========================================================= */
+
     #toolbar {
-      height: 64px;
+      position: relative;
+      z-index: 10;
+
+      width: 100%;
+      height: 70px;
+
       display: flex;
       align-items: center;
+
       gap: 8px;
-      padding: 10px;
-      background: #1c1c1c;
-      border-bottom: 1px solid #333;
+
+      padding: 10px 14px;
+
+      background: #18181b;
+
+      border-bottom: 1px solid #303035;
+
+      box-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.25);
+    }
+
+
+    /* =========================================================
+       NAVIGATION BUTTONS
+    ========================================================= */
+
+    .nav-button {
+      width: 40px;
+      height: 40px;
+
+      flex: 0 0 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0;
+
+      color: #aaaab2;
+      background: #242428;
+
+      border: 1px solid #38383e;
+      border-radius: 50%;
+
+      font-size: 18px;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s;
+    }
+
+    .nav-button:hover {
+      color: #fff;
+      background: #303036;
+
+      transform: translateY(-1px);
+    }
+
+    .nav-button:active {
+      transform: translateY(0);
+    }
+
+
+    /* =========================================================
+       URL BAR
+    ========================================================= */
+
+    .url-area {
+      flex: 1;
+      min-width: 0;
+
+      height: 46px;
+
+      display: flex;
+      align-items: center;
+
+      padding: 0 5px 0 14px;
+
+      background: #242428;
+
+      border: 1px solid #3b3b42;
+      border-radius: 24px;
+
+      transition:
+        border-color 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+    }
+
+    .url-area:focus-within {
+      background: #29292e;
+
+      border-color: #4caf50;
+
+      box-shadow:
+        0 0 0 3px rgba(76, 175, 80, 0.10);
+    }
+
+    .url-icon {
+      flex: 0 0 auto;
+
+      margin-right: 9px;
+
+      color: #85858d;
+
+      font-size: 14px;
     }
 
     #url {
       flex: 1;
       min-width: 0;
-      color: white;
-      background: #2a2a2a;
-      border: 1px solid #444;
+
+      height: 42px;
+
+      padding: 0 5px;
+
+      color: #eeeeee;
+
+      background: transparent;
+
+      border: none;
+      outline: none;
+
+      font-size: 15px;
     }
 
-    #url:focus {
-      border-color: #4caf50;
+    #url::placeholder {
+      color: #77777f;
     }
+
+
+    /* =========================================================
+       GO BUTTON
+    ========================================================= */
 
     #go {
+      height: 36px;
+
+      min-width: 62px;
+
+      padding: 0 16px;
+
+      color: #fff;
+
       background: #4caf50;
-      min-width: 70px;
+
+      border: none;
+      border-radius: 18px;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s,
+        transform 0.2s;
     }
 
     #go:hover {
       background: #43a047;
+
+      transform: translateY(-1px);
     }
+
+    #go:active {
+      transform: translateY(0);
+    }
+
+
+    /* =========================================================
+       IFRAME AREA
+    ========================================================= */
 
     #iframe-container {
       position: absolute;
-      top: 64px;
+
+      top: 70px;
+      right: 0;
       bottom: 0;
       left: 0;
-      right: 0;
+
+      padding: 10px;
+
+      background: #09090b;
     }
 
-    iframe {
+    .iframe-wrapper {
+      position: relative;
+
       width: 100%;
       height: 100%;
-      border: none;
-      background: white;
+
+      overflow: hidden;
+
+      background: #ffffff;
+
+      border: 1px solid #303035;
+      border-radius: 12px;
+
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.35);
     }
 
-    @media (max-width: 600px) {
+    #webFrame {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      border: none;
+
+      background: #ffffff;
+    }
+
+
+    /* =========================================================
+       LOADING OVERLAY
+    ========================================================= */
+
+    #loading {
+      position: absolute;
+      inset: 0;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(9, 9, 11, 0.72);
+
+      backdrop-filter: blur(3px);
+
+      z-index: 5;
+    }
+
+    .loading-box {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 12px 18px;
+
+      color: #fff;
+
+      background: #1d1d21;
+
+      border: 1px solid #39393f;
+      border-radius: 10px;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45);
+
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+
+      border: 2px solid #444;
+      border-top-color: #4caf50;
+
+      border-radius: 50%;
+
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+
+    /* =========================================================
+       FULLSCREEN BUTTON
+    ========================================================= */
+
+    #fullscreen {
+      position: absolute;
+
+      right: 15px;
+      bottom: 15px;
+
+      width: 40px;
+      height: 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #ddd;
+
+      background: rgba(25, 25, 29, 0.92);
+
+      border: 1px solid #444;
+      border-radius: 9px;
+
+      font-size: 17px;
+
+      cursor: pointer;
+
+      z-index: 8;
+
+      transition:
+        background 0.2s,
+        color 0.2s;
+    }
+
+    #fullscreen:hover {
+      color: #fff;
+      background: #303036;
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 700px) {
+
       #toolbar {
-        height: 58px;
+        height: 62px;
+
+        padding: 8px 9px;
+
+        gap: 6px;
       }
 
-      #iframe-container {
-        top: 58px;
+      .nav-button {
+        width: 37px;
+        height: 37px;
+
+        flex-basis: 37px;
+
+        font-size: 16px;
+      }
+
+      .url-area {
+        height: 42px;
+
+        padding-left: 11px;
+
+        border-radius: 21px;
       }
 
       #url {
+        height: 38px;
+
         font-size: 14px;
       }
 
+      .url-icon {
+        margin-right: 6px;
+      }
+
       #go {
-        padding: 12px;
+        height: 32px;
+
+        min-width: 50px;
+
+        padding: 0 12px;
+
+        font-size: 13px;
+      }
+
+      #iframe-container {
+        top: 62px;
+
+        padding: 6px;
+      }
+
+      .iframe-wrapper {
+        border-radius: 8px;
+      }
+
+      #fullscreen {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+
+    /* =========================================================
+       SMALL PHONES
+    ========================================================= */
+
+    @media (max-width: 480px) {
+
+      .nav-button {
+        display: none;
+      }
+
+      #toolbar {
+        padding: 8px;
+      }
+
+      .url-area {
+        width: 100%;
+      }
+
+      .login-box {
+        padding: 28px 20px;
+      }
+
+      .login-form {
+        flex-direction: column;
+      }
+
+      #password {
+        width: 100%;
+      }
+
+      .login-button {
+        width: 100%;
+      }
+    }
+
+
+    /* =========================================================
+       VERY SMALL SCREENS
+    ========================================================= */
+
+    @media (max-width: 340px) {
+
+      .url-icon {
+        display: none;
+      }
+
+      #go {
+        min-width: 45px;
+
+        padding: 0 9px;
       }
     }
   </style>
 </head>
 
+
 <body>
 
-  <!-- Password Screen -->
-  <div id="login">
-    <div class="login-box">
-      <h2>Enter Password</h2>
+  <!-- ========================================================
+       LOGIN SCREEN
+  ========================================================= -->
 
-      <div>
+  <div id="login">
+
+    <div class="login-box">
+
+      <div class="login-icon">
+        🔒
+      </div>
+
+      <h1>Private Browser</h1>
+
+      <p>
+        Enter your password to continue
+      </p>
+
+      <div class="login-form">
+
         <input
           type="password"
           id="password"
-          placeholder="Password"
+          placeholder="Enter password"
           autocomplete="off"
-          onkeydown="if(event.key === 'Enter') checkPassword()"
+          spellcheck="false"
+          onkeydown="
+            if (event.key === 'Enter') {
+              checkPassword();
+            }
+          "
         >
 
-        <button onclick="checkPassword()">Enter</button>
+        <button
+          class="login-button"
+          type="button"
+          onclick="checkPassword()"
+        >
+          Enter
+        </button>
+
       </div>
 
       <div id="error"></div>
+
     </div>
+
   </div>
 
 
-  <!-- Website Screen -->
+  <!-- ========================================================
+       WEBSITE SCREEN
+  ========================================================= -->
+
   <div id="website">
 
-    <!-- URL Toolbar -->
+
+    <!-- ======================================================
+         TOOLBAR
+    ====================================================== -->
+
     <div id="toolbar">
 
-      <input
-        type="text"
-        id="url"
-        value="https://www.wikipedia.org/"
-        placeholder="Enter iframe URL..."
-        onkeydown="if(event.key === 'Enter') loadWebsite()"
-      >
 
-      <button id="go" onclick="loadWebsite()">Go</button>
+      <!-- Back -->
+
+      <button
+        class="nav-button"
+        type="button"
+        title="Back"
+        onclick="goBack()"
+      >
+        ←
+      </button>
+
+
+      <!-- Forward -->
+
+      <button
+        class="nav-button"
+        type="button"
+        title="Forward"
+        onclick="goForward()"
+      >
+        →
+      </button>
+
+
+      <!-- Reload -->
+
+      <button
+        class="nav-button"
+        type="button"
+        title="Reload"
+        onclick="reloadPage()"
+      >
+        ↻
+      </button>
+
+
+      <!-- URL BAR -->
+
+      <div class="url-area">
+
+        <span
+          class="url-icon"
+          aria-hidden="true"
+        >
+          🔒
+        </span>
+
+        <input
+          type="text"
+          id="url"
+          value="https://www.wikipedia.org/"
+          placeholder="Search or enter website address..."
+          autocomplete="off"
+          spellcheck="false"
+          onkeydown="
+            if (event.key === 'Enter') {
+              loadWebsite();
+            }
+          "
+        >
+
+        <button
+          id="go"
+          type="button"
+          onclick="loadWebsite()"
+        >
+          Go
+        </button>
+
+      </div>
 
     </div>
 
-    <!-- Iframe -->
+
+    <!-- ======================================================
+         IFRAME
+    ====================================================== -->
+
     <div id="iframe-container">
-      <iframe
-        id="webFrame"
-        src="https://www.wikipedia.org/"
-        title="Embedded Website">
-      </iframe>
+
+      <div class="iframe-wrapper">
+
+        <iframe
+          id="webFrame"
+          src="https://www.wikipedia.org/"
+          title="Embedded Website"
+          loading="eager"
+          allowfullscreen
+        ></iframe>
+
+
+        <!-- Loading -->
+
+        <div id="loading">
+
+          <div class="loading-box">
+
+            <div class="spinner"></div>
+
+            <span>
+              Loading website...
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Fullscreen -->
+
+        <button
+          id="fullscreen"
+          type="button"
+          title="Fullscreen"
+          onclick="toggleFullscreen()"
+        >
+          ⛶
+        </button>
+
+      </div>
+
     </div>
 
   </div>
 
 
+  <!-- ========================================================
+       JAVASCRIPT
+  ========================================================= -->
+
   <script>
+
+    /* ========================================================
+       SETTINGS
+    ======================================================== */
+
+    const correctPassword = "12345";
+
+
+    /* ========================================================
+       ELEMENTS
+    ======================================================== */
+
+    const login =
+      document.getElementById("login");
+
+    const website =
+      document.getElementById("website");
+
+    const passwordInput =
+      document.getElementById("password");
+
+    const error =
+      document.getElementById("error");
+
+    const urlInput =
+      document.getElementById("url");
+
+    const webFrame =
+      document.getElementById("webFrame");
+
+    const loading =
+      document.getElementById("loading");
+
+
+    /* ========================================================
+       PASSWORD
+    ======================================================== */
 
     function checkPassword() {
 
       const password =
-        document.getElementById("password").value;
-
-      // Change this password
-      const correctPassword = "12345";
+        passwordInput.value;
 
       if (password === correctPassword) {
 
-        document.getElementById("login").style.display = "none";
-        document.getElementById("website").style.display = "block";
+        login.style.display = "none";
 
-        document.getElementById("password").value = "";
+        website.style.display = "block";
+
+        passwordInput.value = "";
+
+        error.textContent = "";
+
+        urlInput.focus();
 
       } else {
 
-        document.getElementById("error").textContent =
+        error.textContent =
           "Incorrect password.";
 
+        passwordInput.value = "";
+
+        passwordInput.focus();
+
       }
+
     }
 
 
+    /* ========================================================
+       NORMALIZE URL
+    ======================================================== */
+
+    function normalizeURL(input) {
+
+      let url = input.trim();
+
+      if (!url) {
+        return null;
+      }
+
+
+      /*
+       * If the user enters something like:
+       *
+       * google.com
+       *
+       * automatically add HTTPS.
+       */
+
+      if (
+        !url.startsWith("http://") &&
+        !url.startsWith("https://")
+      ) {
+
+        url =
+          "https://" + url;
+
+      }
+
+      return url;
+
+    }
+
+
+    /* ========================================================
+       LOAD WEBSITE
+    ======================================================== */
+
     function loadWebsite() {
 
-      let url =
-        document.getElementById("url").value.trim();
+      const input =
+        urlInput.value;
+
+      const url =
+        normalizeURL(input);
 
       if (!url) {
         return;
       }
 
-      // Add HTTPS if the user doesn't enter a protocol
-      if (!url.startsWith("http://") &&
-          !url.startsWith("https://")) {
 
-        url = "https://" + url;
+      /*
+       * Update URL input
+       */
 
-        document.getElementById("url").value = url;
+      urlInput.value = url;
+
+
+      /*
+       * Show loading overlay
+       */
+
+      loading.style.display = "flex";
+
+
+      /*
+       * Load iframe
+       */
+
+      webFrame.src = url;
+
+    }
+
+
+    /* ========================================================
+       IFRAME LOADED
+    ======================================================== */
+
+    webFrame.addEventListener(
+      "load",
+      function () {
+
+        loading.style.display = "none";
+
+      }
+    );
+
+
+    /* ========================================================
+       RELOAD
+    ======================================================== */
+
+    function reloadPage() {
+
+      loading.style.display = "flex";
+
+      /*
+       * Reload the iframe by assigning
+       * its current source again.
+       */
+
+      webFrame.src =
+        webFrame.src;
+
+    }
+
+
+    /* ========================================================
+       BACK
+    ======================================================== */
+
+    function goBack() {
+
+      try {
+
+        webFrame.contentWindow.history.back();
+
+      } catch (error) {
+
+        /*
+         * Cross-origin pages can prevent
+         * direct history access.
+         */
+
+        console.log(
+          "Browser history is not accessible for this page."
+        );
+
       }
 
-      document.getElementById("webFrame").src = url;
     }
+
+
+    /* ========================================================
+       FORWARD
+    ======================================================== */
+
+    function goForward() {
+
+      try {
+
+        webFrame.contentWindow.history.forward();
+
+      } catch (error) {
+
+        console.log(
+          "Browser history is not accessible for this page."
+        );
+
+      }
+
+    }
+
+
+    /* ========================================================
+       FULLSCREEN
+    ======================================================== */
+
+    function toggleFullscreen() {
+
+      const frame =
+        document.querySelector(".iframe-wrapper");
+
+
+      /*
+       * Enter fullscreen
+       */
+
+      if (!document.fullscreenElement) {
+
+        if (frame.requestFullscreen) {
+
+          frame.requestFullscreen();
+
+        }
+
+      }
+
+      /*
+       * Exit fullscreen
+       */
+
+      else {
+
+        if (document.exitFullscreen) {
+
+          document.exitFullscreen();
+
+        }
+
+      }
+
+    }
+
+
+    /* ========================================================
+       ESCAPE KEY
+    ======================================================== */
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        /*
+         * Escape can close fullscreen.
+         */
+
+        if (
+          event.key === "Escape" &&
+          document.fullscreenElement
+        ) {
+
+          document.exitFullscreen();
+
+        }
+
+      }
+    );
+
+
+    /* ========================================================
+       CLEAR LOGIN ERROR WHILE TYPING
+    ======================================================== */
+
+    passwordInput.addEventListener(
+      "input",
+      function () {
+
+        error.textContent = "";
+
+      }
+    );
+
+
+    /* ========================================================
+       SELECT URL WHEN CLICKING THE BAR
+    ======================================================== */
+
+    urlInput.addEventListener(
+      "focus",
+      function () {
+
+        /*
+         * Select the complete URL so
+         * the user can quickly replace it.
+         */
+
+        setTimeout(() => {
+
+          urlInput.select();
+
+        }, 0);
+
+      }
+    );
 
   </script>
 
