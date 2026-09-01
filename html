@@ -6,19 +6,41 @@
   <title>New Tab</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #111;
       color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       min-height: 100vh;
     }
 
+    /* Login screen */
     #login {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       text-align: center;
+      background: #111;
+    }
+
+    .login-box {
+      width: 90%;
+      max-width: 450px;
+      padding: 30px;
+      background: #1c1c1c;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-box h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
     }
 
     input {
@@ -26,6 +48,11 @@
       font-size: 16px;
       border-radius: 6px;
       border: none;
+      outline: none;
+    }
+
+    #password {
+      width: 65%;
       margin-right: 5px;
     }
 
@@ -39,65 +66,194 @@
       color: white;
     }
 
-    #error {
-      color: #ff5555;
-      margin-top: 10px;
+    button:hover {
+      background: #43a047;
     }
 
+    #error {
+      color: #ff5555;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    /* Website screen */
     #website {
       display: none;
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      background: #111;
+    }
+
+    /* URL bar */
+    #toolbar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      background: #1c1c1c;
+      border-bottom: 1px solid #333;
+    }
+
+    #url {
+      flex: 1;
+      min-width: 0;
+      color: white;
+      background: #2a2a2a;
+      border: 1px solid #444;
+    }
+
+    #url:focus {
+      border-color: #4caf50;
+    }
+
+    #go {
+      background: #4caf50;
+      min-width: 70px;
+    }
+
+    #go:hover {
+      background: #43a047;
+    }
+
+    #iframe-container {
+      position: absolute;
+      top: 64px;
+      bottom: 0;
+      left: 0;
+      right: 0;
     }
 
     iframe {
       width: 100%;
       height: 100%;
       border: none;
+      background: white;
+    }
+
+    @media (max-width: 600px) {
+      #toolbar {
+        height: 58px;
+      }
+
+      #iframe-container {
+        top: 58px;
+      }
+
+      #url {
+        font-size: 14px;
+      }
+
+      #go {
+        padding: 12px;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- Password Screen -->
   <div id="login">
-    <h2>Enter Password</h2>
+    <div class="login-box">
+      <h2>Enter Password</h2>
 
-    <input
-      type="password"
-      id="password"
-      placeholder="Password"
-      onkeydown="if(event.key === 'Enter') checkPassword()"
-    >
+      <div>
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="off"
+          onkeydown="if(event.key === 'Enter') checkPassword()"
+        >
 
-    <button onclick="checkPassword()">Enter</button>
+        <button onclick="checkPassword()">Enter</button>
+      </div>
 
-    <div id="error"></div>
+      <div id="error"></div>
+    </div>
   </div>
 
+
+  <!-- Website Screen -->
   <div id="website">
-    <iframe
-      src="https://example.com"
-      title="Embedded Website">
-    </iframe>
+
+    <!-- URL Toolbar -->
+    <div id="toolbar">
+
+      <input
+        type="text"
+        id="url"
+        value="https://www.wikipedia.org/"
+        placeholder="Enter iframe URL..."
+        onkeydown="if(event.key === 'Enter') loadWebsite()"
+      >
+
+      <button id="go" onclick="loadWebsite()">Go</button>
+
+    </div>
+
+    <!-- Iframe -->
+    <div id="iframe-container">
+      <iframe
+        id="webFrame"
+        src="https://www.wikipedia.org/"
+        title="Embedded Website">
+      </iframe>
+    </div>
+
   </div>
+
 
   <script>
+
     function checkPassword() {
-      const password = document.getElementById("password").value;
+
+      const password =
+        document.getElementById("password").value;
 
       // Change this password
       const correctPassword = "12345";
 
       if (password === correctPassword) {
+
         document.getElementById("login").style.display = "none";
         document.getElementById("website").style.display = "block";
+
+        document.getElementById("password").value = "";
+
       } else {
-        document.getElementById("error").textContent = "Incorrect password.";
+
+        document.getElementById("error").textContent =
+          "Incorrect password.";
+
       }
     }
+
+
+    function loadWebsite() {
+
+      let url =
+        document.getElementById("url").value.trim();
+
+      if (!url) {
+        return;
+      }
+
+      // Add HTTPS if the user doesn't enter a protocol
+      if (!url.startsWith("http://") &&
+          !url.startsWith("https://")) {
+
+        url = "https://" + url;
+
+        document.getElementById("url").value = url;
+      }
+
+      document.getElementById("webFrame").src = url;
+    }
+
   </script>
 
 </body>
