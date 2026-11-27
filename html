@@ -1,1183 +1,1210 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Private Browser</title>
-
-  <style>
-    /* =========================================================
-       RESET
-    ========================================================= */
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-    }
-
-    body {
-      font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-      color: #ffffff;
-      background: #09090b;
-    }
-
-
-    /* =========================================================
-       LOGIN SCREEN
-    ========================================================= */
-
-    #login {
-      position: fixed;
-      inset: 0;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 20px;
-
-      background:
-        radial-gradient(
-          circle at 50% 40%,
-          #24242a 0%,
-          #121216 35%,
-          #09090b 75%
-        );
-    }
-
-    .login-box {
-      width: 100%;
-      max-width: 430px;
-
-      padding: 36px;
-
-      text-align: center;
-
-      background: rgba(25, 25, 29, 0.96);
-
-      border: 1px solid #35353b;
-      border-radius: 20px;
-
-      box-shadow:
-        0 25px 80px rgba(0, 0, 0, 0.65);
-
-      backdrop-filter: blur(15px);
-    }
-
-    .login-icon {
-      width: 65px;
-      height: 65px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      margin: 0 auto 20px;
-
-      font-size: 28px;
-
-      background: #242429;
-
-      border: 1px solid #3b3b42;
-      border-radius: 50%;
-    }
-
-    .login-box h1 {
-      margin: 0 0 8px;
-
-      font-size: 27px;
-      font-weight: 600;
-    }
-
-    .login-box p {
-      margin: 0 0 25px;
-
-      color: #92929b;
-      font-size: 14px;
-    }
-
-    .login-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    #password {
-      flex: 1;
-      min-width: 0;
-
-      height: 46px;
-
-      padding: 0 15px;
-
-      color: #fff;
-      background: #111114;
-
-      border: 1px solid #3b3b42;
-      border-radius: 9px;
-
-      outline: none;
-
-      font-size: 15px;
-
-      transition: border-color 0.2s,
-                  box-shadow 0.2s;
-    }
-
-    #password::placeholder {
-      color: #707078;
-    }
-
-    #password:focus {
-      border-color: #4caf50;
-
-      box-shadow:
-        0 0 0 3px rgba(76, 175, 80, 0.12);
-    }
-
-    .login-button {
-      height: 46px;
-
-      padding: 0 20px;
-
-      color: #fff;
-      background: #4caf50;
-
-      border: none;
-      border-radius: 9px;
-
-      font-size: 15px;
-      font-weight: 600;
-
-      cursor: pointer;
-
-      transition:
-        background 0.2s,
-        transform 0.2s;
-    }
-
-    .login-button:hover {
-      background: #43a047;
-      transform: translateY(-1px);
-    }
-
-    .login-button:active {
-      transform: translateY(0);
-    }
-
-    #error {
-      min-height: 20px;
-
-      margin-top: 14px;
-
-      color: #ff6565;
-
-      font-size: 14px;
-    }
-
-
-    /* =========================================================
-       MAIN WEBSITE
-    ========================================================= */
-
-    #website {
-      position: fixed;
-      inset: 0;
-
-      display: none;
-
-      background: #09090b;
-    }
-
-
-    /* =========================================================
-       TOOLBAR
-    ========================================================= */
-
-    #toolbar {
-      position: relative;
-      z-index: 10;
-
-      width: 100%;
-      height: 70px;
-
-      display: flex;
-      align-items: center;
-
-      gap: 8px;
-
-      padding: 10px 14px;
-
-      background: #18181b;
-
-      border-bottom: 1px solid #303035;
-
-      box-shadow:
-        0 3px 15px rgba(0, 0, 0, 0.25);
-    }
-
-
-    /* =========================================================
-       NAVIGATION BUTTONS
-    ========================================================= */
-
-    .nav-button {
-      width: 40px;
-      height: 40px;
-
-      flex: 0 0 40px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 0;
-
-      color: #aaaab2;
-      background: #242428;
-
-      border: 1px solid #38383e;
-      border-radius: 50%;
-
-      font-size: 18px;
-
-      cursor: pointer;
-
-      transition:
-        background 0.2s,
-        color 0.2s,
-        transform 0.2s;
-    }
-
-    .nav-button:hover {
-      color: #fff;
-      background: #303036;
-
-      transform: translateY(-1px);
-    }
-
-    .nav-button:active {
-      transform: translateY(0);
-    }
-
-
-    /* =========================================================
-       URL BAR
-    ========================================================= */
-
-    .url-area {
-      flex: 1;
-      min-width: 0;
-
-      height: 46px;
-
-      display: flex;
-      align-items: center;
-
-      padding: 0 5px 0 14px;
-
-      background: #242428;
-
-      border: 1px solid #3b3b42;
-      border-radius: 24px;
-
-      transition:
-        border-color 0.2s,
-        background 0.2s,
-        box-shadow 0.2s;
-    }
-
-    .url-area:focus-within {
-      background: #29292e;
-
-      border-color: #4caf50;
-
-      box-shadow:
-        0 0 0 3px rgba(76, 175, 80, 0.10);
-    }
-
-    .url-icon {
-      flex: 0 0 auto;
-
-      margin-right: 9px;
-
-      color: #85858d;
-
-      font-size: 14px;
-    }
-
-    #url {
-      flex: 1;
-      min-width: 0;
-
-      height: 42px;
-
-      padding: 0 5px;
-
-      color: #eeeeee;
-
-      background: transparent;
-
-      border: none;
-      outline: none;
-
-      font-size: 15px;
-    }
-
-    #url::placeholder {
-      color: #77777f;
-    }
-
-
-    /* =========================================================
-       GO BUTTON
-    ========================================================= */
-
-    #go {
-      height: 36px;
-
-      min-width: 62px;
-
-      padding: 0 16px;
-
-      color: #fff;
-
-      background: #4caf50;
-
-      border: none;
-      border-radius: 18px;
-
-      font-size: 14px;
-      font-weight: 600;
-
-      cursor: pointer;
-
-      transition:
-        background 0.2s,
-        transform 0.2s;
-    }
-
-    #go:hover {
-      background: #43a047;
-
-      transform: translateY(-1px);
-    }
-
-    #go:active {
-      transform: translateY(0);
-    }
-
-
-    /* =========================================================
-       IFRAME AREA
-    ========================================================= */
-
-    #iframe-container {
-      position: absolute;
-
-      top: 70px;
-      right: 0;
-      bottom: 0;
-      left: 0;
-
-      padding: 10px;
-
-      background: #09090b;
-    }
-
-    .iframe-wrapper {
-      position: relative;
-
-      width: 100%;
-      height: 100%;
-
-      overflow: hidden;
-
-      background: #ffffff;
-
-      border: 1px solid #303035;
-      border-radius: 12px;
-
-      box-shadow:
-        0 10px 35px rgba(0, 0, 0, 0.35);
-    }
-
-    #webFrame {
-      display: block;
-
-      width: 100%;
-      height: 100%;
-
-      border: none;
-
-      background: #ffffff;
-    }
-
-
-    /* =========================================================
-       LOADING OVERLAY
-    ========================================================= */
-
-    #loading {
-      position: absolute;
-      inset: 0;
-
-      display: none;
-
-      align-items: center;
-      justify-content: center;
-
-      background: rgba(9, 9, 11, 0.72);
-
-      backdrop-filter: blur(3px);
-
-      z-index: 5;
-    }
-
-    .loading-box {
-      display: flex;
-      align-items: center;
-
-      gap: 10px;
-
-      padding: 12px 18px;
-
-      color: #fff;
-
-      background: #1d1d21;
-
-      border: 1px solid #39393f;
-      border-radius: 10px;
-
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.45);
-
-      font-size: 14px;
-    }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-
-      border: 2px solid #444;
-      border-top-color: #4caf50;
-
-      border-radius: 50%;
-
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-
-    /* =========================================================
-       FULLSCREEN BUTTON
-    ========================================================= */
-
-    #fullscreen {
-      position: absolute;
-
-      right: 15px;
-      bottom: 15px;
-
-      width: 40px;
-      height: 40px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      color: #ddd;
-
-      background: rgba(25, 25, 29, 0.92);
-
-      border: 1px solid #444;
-      border-radius: 9px;
-
-      font-size: 17px;
-
-      cursor: pointer;
-
-      z-index: 8;
-
-      transition:
-        background 0.2s,
-        color 0.2s;
-    }
-
-    #fullscreen:hover {
-      color: #fff;
-      background: #303036;
-    }
-
-
-    /* =========================================================
-       MOBILE
-    ========================================================= */
-
-    @media (max-width: 700px) {
-
-      #toolbar {
-        height: 62px;
-
-        padding: 8px 9px;
-
-        gap: 6px;
-      }
-
-      .nav-button {
-        width: 37px;
-        height: 37px;
-
-        flex-basis: 37px;
-
-        font-size: 16px;
-      }
-
-      .url-area {
-        height: 42px;
-
-        padding-left: 11px;
-
-        border-radius: 21px;
-      }
-
-      #url {
-        height: 38px;
-
-        font-size: 14px;
-      }
-
-      .url-icon {
-        margin-right: 6px;
-      }
-
-      #go {
-        height: 32px;
-
-        min-width: 50px;
-
-        padding: 0 12px;
-
-        font-size: 13px;
-      }
-
-      #iframe-container {
-        top: 62px;
-
-        padding: 6px;
-      }
-
-      .iframe-wrapper {
-        border-radius: 8px;
-      }
-
-      #fullscreen {
-        right: 12px;
-        bottom: 12px;
-      }
-    }
-
-
-    /* =========================================================
-       SMALL PHONES
-    ========================================================= */
-
-    @media (max-width: 480px) {
-
-      .nav-button {
-        display: none;
-      }
-
-      #toolbar {
-        padding: 8px;
-      }
-
-      .url-area {
-        width: 100%;
-      }
-
-      .login-box {
-        padding: 28px 20px;
-      }
-
-      .login-form {
-        flex-direction: column;
-      }
-
-      #password {
-        width: 100%;
-      }
-
-      .login-button {
-        width: 100%;
-      }
-    }
-
-
-    /* =========================================================
-       VERY SMALL SCREENS
-    ========================================================= */
-
-    @media (max-width: 340px) {
-
-      .url-icon {
-        display: none;
-      }
-
-      #go {
-        min-width: 45px;
-
-        padding: 0 9px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browser</title>
+<link rel="icon" href="https://ssl.gstatic.com/docs/documents/images/docs-favicon-2026-v2.ico">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px Arial;background:#09090b;color:white}
+button{cursor:pointer}
+
+#login{
+position:fixed;inset:0;display:grid;place-items:center;
+background:#111;z-index:10
+}
+.login{
+background:#202024;padding:35px;border-radius:18px;
+text-align:center;width:min(420px,90%)
+}
+input{padding:12px;border:1px solid #ccc;border-radius:7px}
+.login input{
+background:#111;color:white;border-color:#555;width:65%
+}
+.login button{
+background:#4caf50;color:white;border:0;
+padding:13px;border-radius:7px
+}
+#error{color:#f66;margin-top:12px}
+
+#website{display:none}
+#toolbar{
+height:65px;display:flex;align-items:center;
+gap:8px;padding:10px;background:#18181b
+}
+.nav{
+background:#29292e;color:white;border:1px solid #444;
+border-radius:50%;width:38px;height:38px
+}
+.url{
+display:flex;flex:1;background:#29292e;
+border:1px solid #444;border-radius:30px;
+padding:4px 8px;gap:5px
+}
+#url{
+flex:1;min-width:0;background:transparent;
+color:white;border:0;outline:0
+}
+#go{
+background:#4caf50;color:white;border:0;
+border-radius:20px;padding:0 15px
+}
+#iframe{
+position:absolute;top:65px;bottom:0;
+left:0;right:0;padding:8px
+}
+#iframe iframe{
+width:100%;height:100%;border:0;
+background:white;border-radius:8px
+}
+#fullscreen{
+position:absolute;bottom:18px;right:18px;
+background:#222;color:white;border:1px solid #555;
+padding:12px;border-radius:8px
+}
+
+/* DOCS SCREEN */
+
+#docs{
+display:none;
+position:fixed;
+inset:0;
+overflow:auto;
+background:#fff;
+color:#202124;
+z-index:5;
+font-family:Arial,Roboto,sans-serif;
+}
+
+/* TOP HEADER */
+
+#docs header{
+height:82px;
+width:100%;
+display:flex;
+align-items:center;
+padding:0 20px;
+gap:28px;
+background:#fff;
+}
+
+.docs-menu{
+width:38px;
+height:38px;
+display:grid;
+place-items:center;
+font-size:29px;
+color:#444746;
+cursor:pointer;
+flex-shrink:0;
+}
+
+.docs-logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:29px;
+font-weight:400;
+color:#202124;
+white-space:nowrap;
+flex-shrink:0;
+}
+
+.docs-logo img{
+width:42px;
+height:54px;
+object-fit:contain;
+}
+
+/* SEARCH BAR */
+
+.docs-search{
+height:70px;
+max-width:800px;
+flex:1;
+border-radius:40px;
+background:#f0f4f9;
+display:flex;
+align-items:center;
+padding:0 28px;
+gap:26px;
+margin-left:25px;
+}
+
+.docs-search-icon{
+font-size:31px;
+color:#444746;
+transform:rotate(-25deg);
+}
+
+.docs-search input{
+border:0;
+outline:0;
+background:transparent;
+width:100%;
+font-size:24px;
+color:#303134;
+padding:0;
+}
+
+.docs-search input::placeholder{
+color:#303134;
+opacity:1;
+}
+
+/* RIGHT HEADER */
+
+.docs-right{
+display:flex;
+align-items:center;
+gap:32px;
+margin-left:auto;
+}
+
+.google-apps{
+width:30px;
+height:30px;
+display:grid;
+grid-template-columns:repeat(3,6px);
+grid-template-rows:repeat(3,6px);
+gap:4px;
+cursor:pointer;
+}
+
+.google-apps span{
+width:6px;
+height:6px;
+border-radius:50%;
+background:#444746;
+}
+
+
+
+/* TEMPLATE GALLERY */
+
+#docs main{
+background:#f0f4f9;
+min-height:426px;
+padding:34px 20px 26px;
+}
+
+.docs-gallery-top{
+max-width:858px;
+margin:0 auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+font-size:23px;
+color:#202124;
+}
+
+.gallery-right{
+display:flex;
+align-items:center;
+gap:28px;
+font-size:21px;
+}
+
+.gallery-arrow{
+font-size:25px;
+color:#5f6368;
+line-height:12px;
+}
+
+.gallery-menu{
+border-left:1px solid #dadce0;
+padding-left:27px;
+font-size:27px;
+color:#5f6368;
+}
+
+/* TEMPLATES */
+
+.docs-gallery{
+max-width:874px;
+margin:28px auto 0;
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:26px;
+}
+
+.docs-template{
+min-width:0;
+cursor:pointer;
+}
+
+.docs-preview{
+height:227px;
+width:100%;
+border:1px solid #c7c7c7;
+border-radius:6px;
+background:#fff;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+transition:border .12s;
+}
+
+.docs-template:hover .docs-preview{
+border:2px solid #4285f4;
+}
+
+.docs-template-name{
+font-size:20px;
+line-height:1.45;
+padding:12px 6px;
+color:#202124;
+}
+
+/* BLANK DOCUMENT */
+
+.blank-plus {
+    width: 48px;
+    height: 54px;
+    background: #4285f4;
+    border-radius: 15px;
+    position: relative;
+    font-size: 0;
+    box-shadow: 0 1px 3px #0002;
+}
+
+.blank-plus::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 3px;
+    background: white;
+    border-radius: 15px;
+    top: 28px;
+    left: 13px;
+}
+
+.blank-plus::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 22px;
+    background: white;
+    border-radius: 15px;
+    top: 18px;
+    left: 22px;
+}
+
+.plus-colors {
+    display: none;
+}
+
+/* DOCUMENT PREVIEWS */
+
+.paper{
+width:79%;
+height:88%;
+overflow:hidden;
+padding:8px 5px;
+font-size:5px;
+line-height:1.7;
+color:#777;
+background:white;
+}
+
+.paper h3{
+font-size:9px;
+color:#333;
+margin:4px 0;
+}
+
+.paper p{
+margin:5px 0;
+}
+
+.mla-paper{
+width:80%;
+height:90%;
+font-size:5px;
+line-height:1.9;
+padding:8px;
+color:#666;
+}
+
+.mla-paper .mla-center{
+text-align:center;
+font-size:6px;
+margin:10px 0;
+font-weight:bold;
+}
+
+.book-paper{
+width:100%;
+height:100%;
+padding:42px 20px;
+border-top:3px solid #21a5e5;
+position:relative;
+}
+
+.book-paper .blue{
+color:#168bd2;
+font-size:10px;
+}
+
+.book-paper h3{
+font-size:13px;
+margin:3px 0;
+}
+
+.book-paper .book-author{
+position:absolute;
+bottom:45px;
+left:20px;
+font-size:6px;
+}
+
+.luxe-paper{
+width:100%;
+height:100%;
+padding:20px;
+}
+
+.luxe-paper .small{
+font-size:5px;
+letter-spacing:1px;
+}
+
+.luxe-paper h3{
+font-size:11px;
+margin:5px 0;
+}
+
+.luxe-photo{
+height:94px;
+width:100%;
+margin:8px 0;
+background:
+linear-gradient(145deg,transparent,#0002),
+linear-gradient(120deg,#e5e8ed,#ffffff,#ffffff);
+position:relative;
+}
+
+.luxe-photo:after{
+content:"";
+position:absolute;
+width:30px;
+height:35px;
+background:#45474b;
+border-radius:45% 45% 15% 15%;
+left:45%;
+top:22px;
+}
+
+.essay-paper{
+width:100%;
+height:100%;
+background:#fffaf0;
+padding:15px 20px;
+}
+
+.essay-paper h3{
+font-family:Georgia,serif;
+font-size:12px;
+letter-spacing:.5px;
+}
+
+.essay-paper .cells{
+color:#009688;
+font-size:14px;
+}
+
+.cell-image{
+height:65px;
+margin:8px 0;
+background:
+radial-gradient(circle at 25% 30%,#ec78ba 0 5px,#754d9b 6px 10px,transparent 11px),
+radial-gradient(circle at 60% 55%,#48c5b3 0 13px,#7a438b 14px 19px,transparent 20px),
+radial-gradient(circle at 85% 30%,#b5d96e 0 9px,#8d4191 10px 15px,transparent 16px),
+#302044;
+}
+
+/* RECENT DOCUMENTS */
+
+.docs-recent{
+background:#fff;
+min-height:180px;
+padding:32px 0;
+}
+
+.docs-recent-top{
+max-width:878px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.recent-title{
+font-size:23px;
+color:#202124;
+}
+
+.recent-tools{
+display:flex;
+align-items:center;
+gap:32px;
+color:#444746;
+}
+
+.recent-filter{
+font-size:21px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.recent-icon{
+font-size:27px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* EXISTING CONTROLS */
+
+.exit{
+position:fixed;
+bottom:18px;
+right:18px;
+border:0;
+border-radius:8px;
+padding:12px;
+color:white;
+background:#4285f4;
+z-index:8;
+}
+
+@media(max-width:900px){
+.docs-gallery{
+grid-template-columns:repeat(3,minmax(0,1fr));
+max-width:600px;
+}
+.docs-gallery-top,.docs-recent-top{
+max-width:600px;
+}
+}
+
+@media(max-width:600px){
+.nav{display:none}
+
+#docs header{
+padding:0 10px;
+gap:10px;
+height:65px;
+}
+
+.docs-logo{font-size:20px;gap:6px}
+.docs-logo img{width:30px;height:40px}
+
+.docs-search{
+height:43px;
+padding:0 12px;
+margin-left:0;
+gap:8px;
+}
+
+.docs-search input{font-size:14px}
+.docs-search-icon{font-size:20px}
+.docs-right{gap:10px}
+.google-apps{transform:scale(.8)}
+
+#docs main{padding:25px 12px}
+.docs-gallery-top{font-size:17px}
+.gallery-right{font-size:13px;gap:8px}
+.gallery-menu{padding-left:10px}
+.docs-gallery{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin-top:20px;
+}
+.docs-preview{height:190px}
+.docs-template-name{font-size:16px}
+.docs-recent{padding:25px 15px}
+.docs-recent-top{gap:12px}
+.recent-title{font-size:18px}
+.recent-tools{gap:12px}
+.recent-filter{font-size:13px}
+.recent-icon{font-size:21px}
+}
+
+</style>
 </head>
-
 
 <body>
 
-  <!-- ========================================================
-       LOGIN SCREEN
-  ========================================================= -->
+<div id="login">
+<div class="login">
+<h2>🔒 Password required</h2>
+<p>Enter your password to continue</p>
+<input id="password" type="password" placeholder="Password">
+<button onclick="checkPassword()">Enter</button>
+<div id="error"></div>
+</div>
+</div>
 
-  <div id="login">
+<div id="website">
 
-    <div class="login-box">
+<div id="toolbar">
+<button class="nav" onclick="back()">←</button>
+<button class="nav" onclick="forward()">→</button>
+<button class="nav" onclick="reload()">↻</button>
 
-      <div class="login-icon">
-        🔒
-      </div>
+<div class="url">
+🔒
+<input id="url" value="https://www.wikipedia.org/">
+<button id="go" onclick="navigate()">Go</button>
+</div>
+</div>
 
-      <h1>Private Browser</h1>
+<div id="iframe">
+<div style="position:relative;width:100%;height:100%">
+<iframe id="frame" src="https://www.wikipedia.org/"></iframe>
+<button id="fullscreen" onclick="full()">⛶</button>
+</div>
+</div>
 
-      <p>
-        Enter your password to continue
-      </p>
+</div>
 
-      <div class="login-form">
+<!-- DOCS SCREEN -->
 
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter password"
-          autocomplete="off"
-          spellcheck="false"
-          onkeydown="
-            if (event.key === 'Enter') {
-              checkPassword();
-            }
-          "
-        >
+<div id="docs">
 
-        <button
-          class="login-button"
-          type="button"
-          onclick="checkPassword()"
-        >
-          Enter
-        </button>
+<header>
 
-      </div>
+<div class="docs-menu">☰</div>
 
-      <div id="error"></div>
+<div class="docs-logo">
+<img src="https://ssl.gstatic.com/docs/documents/images/docs-favicon-2026-v2.ico">
+<span>Docs</span>
+</div>
 
-    </div>
+<div class="docs-search">
+<span class="docs-search-icon">⌕</span>
+<input type="text" placeholder="Search">
+</div>
 
+<div class="docs-right">
+
+<div class="google-apps">
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+</div>
+
+
+</div>
+
+</header>
+
+<main>
+
+<div class="docs-gallery-top">
+
+<span>Start a new document</span>
+
+<div class="gallery-right">
+<span>Template gallery</span>
+<span class="gallery-arrow">⌃<br>⌄</span>
+<span class="gallery-menu">⋮</span>
+</div>
+
+</div>
+
+<div class="docs-gallery">
+
+<!-- BLANK DOCUMENT -->
+
+<div class="docs-template">
+
+<div class="docs-preview">
+<div class="blank-plus">
+<span class="plus-colors"></span>
+</div>
+</div>
+
+<div class="docs-template-name">
+Blank document
+</div>
+
+</div>
+
+<!-- MLA REPORT -->
+
+<div class="docs-template">
+
+<div class="docs-preview">
+
+<div class="mla-paper">
+
+<div>Your Name</div>
+<div>Professor Name</div>
+<div>Subject Name</div>
+<div>26 November 2026</div>
+
+<div class="mla-center">Title of Your Report</div>
+
+<p>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Praesent commodo cursus magna, vel scelerisque nisl
+consectetur et. Donec sed odio dui. Aenean eu leo quam.
+</p>
+
+<p>
+Integer posuere erat a ante venenatis dapibus posuere
+velit aliquet. Maecenas faucibus mollis interdum.
+</p>
+
+<p>
+Nullam quis risus eget urna mollis ornare vel eu leo.
+</p>
+
+</div>
+
+</div>
+
+<div class="docs-template-name">
+Report<br>MLA
+</div>
+
+</div>
+
+<!-- BOOK REPORT -->
+
+<div class="docs-template">
+
+<div class="docs-preview">
+
+<div class="book-paper">
+
+<div class="blue">Book Report</div>
+
+<h3>Name of the book</h3>
+
+<div style="width:12px;height:2px;background:#159bd7;margin-top:5px"></div>
+
+<div class="book-author">
+Your Name<br>
+4th September, 20XX
+</div>
+
+</div>
+
+</div>
+
+<div class="docs-template-name">
+Book report<br>by Reading Rain...
+</div>
+
+</div>
+
+<!-- REPORT LUXE -->
+
+<div class="docs-template">
+
+<div class="docs-preview">
+
+<div class="luxe-paper">
+
+<div class="small">CREATIVE REPORT</div>
+
+<h3>REPORT TITLE</h3>
+
+<div class="small">LOREM IPSUM DOLOR SIT AMET</div>
+
+<div style="height:2px;background:#c7a78e;margin-top:7px"></div>
+
+<div class="luxe-photo"></div>
+
+<b style="font-size:7px">Introduction</b>
+
+<p>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Sed do eiusmod tempor incididunt ut labore et dolore.
+</p>
+
+<p>
+Ut enim ad minim veniam, quis nostrud exercitation.
+</p>
+
+</div>
+
+</div>
+
+<div class="docs-template-name">
+Report<br>Luxe
+</div>
+
+</div>
+
+<!-- ESSAY -->
+
+<div class="docs-template">
+
+<div class="docs-preview">
+
+<div class="essay-paper">
+
+<div style="font-size:5px;color:#777">THE SCIENCE OF LIFE</div>
+
+<div style="font-size:5px;color:#777">BIOLOGY WORKSHEET</div>
+
+<h3 class="cells">CELLS</h3>
+
+<h3>BASIC UNITS OF LIFE</h3>
+
+<div style="font-size:6px">By Your Name</div>
+
+<div class="cell-image"></div>
+
+<b style="font-size:7px">INTRODUCTION</b>
+
+<p>
+Cells are the basic building blocks of all living organisms.
+They provide structure and function.
+</p>
+
+<p>
+All living things are made of cells.
+</p>
+
+</div>
+
+</div>
+
+<div class="docs-template-name">
+Essay<br>Paperback
+</div>
+
+</div>
+
+</div>
+</main>
+
+<!-- RECENT DOCUMENTS -->
+
+<div class="docs-recent">
+
+<div class="docs-recent-top">
+
+<div class="recent-title">
+Recent documents
+</div>
+
+<div class="recent-tools">
+
+<div class="recent-filter">
+Owned by anyone
+<span style="font-size:14px">▼</span>
+</div>
+
+<div class="recent-icon">▤</div>
+<div class="recent-icon">AŽ</div>
+<div class="recent-icon">▱</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="exit" onclick="toggleDocs()">Return to browser</button>
+
+</div>
+
+<button id="settingsButton" onclick="openSettings()">⚙ Settings</button>
+
+<div id="keySettings">
+  <div class="settings-header">
+    <h3>Keyboard shortcuts</h3>
+    <button onclick="closeSettings()">✕</button>
   </div>
 
-
-  <!-- ========================================================
-       WEBSITE SCREEN
-  ========================================================= -->
-
-  <div id="website">
-
-
-    <!-- ======================================================
-         TOOLBAR
-    ====================================================== -->
-
-    <div id="toolbar">
-
-
-      <!-- Back -->
-
-      <button
-        class="nav-button"
-        type="button"
-        title="Back"
-        onclick="goBack()"
-      >
-        ←
-      </button>
-
-
-      <!-- Forward -->
-
-      <button
-        class="nav-button"
-        type="button"
-        title="Forward"
-        onclick="goForward()"
-      >
-        →
-      </button>
-
-
-      <!-- Reload -->
-
-      <button
-        class="nav-button"
-        type="button"
-        title="Reload"
-        onclick="reloadPage()"
-      >
-        ↻
-      </button>
-
-
-      <!-- URL BAR -->
-
-      <div class="url-area">
-
-        <span
-          class="url-icon"
-          aria-hidden="true"
-        >
-          🔒
-        </span>
-
-        <input
-          type="text"
-          id="url"
-          value="https://www.wikipedia.org/"
-          placeholder="Search or enter website address..."
-          autocomplete="off"
-          spellcheck="false"
-          onkeydown="
-            if (event.key === 'Enter') {
-              loadWebsite();
-            }
-          "
-        >
-
-        <button
-          id="go"
-          type="button"
-          onclick="loadWebsite()"
-        >
-          Go
-        </button>
-
-      </div>
-
-    </div>
-
-
-    <!-- ======================================================
-         IFRAME
-    ====================================================== -->
-
-    <div id="iframe-container">
-
-      <div class="iframe-wrapper">
-
-        <iframe
-          id="webFrame"
-          src="https://www.wikipedia.org/"
-          title="Embedded Website"
-          loading="eager"
-          allowfullscreen
-        ></iframe>
-
-
-        <!-- Loading -->
-
-        <div id="loading">
-
-          <div class="loading-box">
-
-            <div class="spinner"></div>
-
-            <span>
-              Loading website...
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <!-- Fullscreen -->
-
-        <button
-          id="fullscreen"
-          type="button"
-          title="Fullscreen"
-          onclick="toggleFullscreen()"
-        >
-          ⛶
-        </button>
-
-      </div>
-
-    </div>
-
+  <div class="key-setting">
+    <b>Switch Browser / Docs</b>
+    <p id="switchDisplay">Ctrl + Alt</p>
+    <button onclick="recordKey('switch')">Change shortcut</button>
   </div>
 
+  <div class="key-setting">
+    <b>Close Tab</b>
+    <p id="closeDisplay">Ctrl + W</p>
+    <button onclick="recordKey('close')">Change shortcut</button>
+  </div>
 
-  <!-- ========================================================
-       JAVASCRIPT
-  ========================================================= -->
+  <p id="keyMessage">Click Change shortcut and press your desired combination.</p>
 
-  <script>
+  <button class="resetKeys" onclick="resetKeys()">Reset shortcuts</button>
+</div>
 
-    /* ========================================================
-       SETTINGS
-    ======================================================== */
+<style>
+#settingsButton {
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  background:#ffffff;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:12px;
+  z-index:8;
+}
 
-    const correctPassword = "12345";
+#keySettings {
+  display:none;
+  position:fixed;
+  right:15px;
+  bottom:75px;
+  width:310px;
+  background:white;
+  color:#202124;
+  border:1px solid #ddd;
+  box-shadow:0 5px 25px #0003;
+  border-radius:12px;
+  padding:18px;
+  z-index:20;
+}
 
+.settings-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-    /* ========================================================
-       ELEMENTS
-    ======================================================== */
+.settings-header h3 {
+  margin:0;
+}
 
-    const login =
-      document.getElementById("login");
+.settings-header button {
+  border:0;
+  background:transparent;
+  font-size:19px;
+}
 
-    const website =
-      document.getElementById("website");
+.key-setting {
+  border-top:1px solid #eee;
+  padding:15px 0;
+}
 
-    const passwordInput =
-      document.getElementById("password");
+.key-setting p {
+  background:#f1f3f4;
+  padding:10px;
+  border-radius:6px;
+  color:#444;
+}
 
-    const error =
-      document.getElementById("error");
+.key-setting button,.resetKeys {
+  border:0;
+  background:#1a73e8;
+  color:white;
+  padding:10px 14px;
+  border-radius:6px;
+}
 
-    const urlInput =
-      document.getElementById("url");
+#keyMessage {
+  font-size:12px;
+  color:#666;
+}
 
-    const webFrame =
-      document.getElementById("webFrame");
+.resetKeys {
+  width:100%;
+  margin-top:10px;
+}
+</style>
 
-    const loading =
-      document.getElementById("loading");
+<script>
 
+const PASSWORD = "nerd123";
 
-    /* ========================================================
-       PASSWORD
-    ======================================================== */
+function $(id) {
+    return document.getElementById(id);
+}
 
-    function checkPassword() {
+let docsOpen = false;
+let recording = null;
 
-      const password =
-        passwordInput.value;
+let keybinds = JSON.parse(
+    localStorage.getItem("browserKeybinds") || "null"
+) || {
+    switch: {
+        ctrl: true,
+        alt: true,
+        shift: false,
+        key: ""
+    },
+    close: {
+        ctrl: true,
+        alt: false,
+        shift: true,
+        key: ""
+    }
+};
 
-      if (password === correctPassword) {
+/* PASSWORD */
 
-        login.style.display = "none";
+function checkPassword() {
+    if ($("password").value === PASSWORD) {
+        $("login").style.display = "none";
+        $("website").style.display = "block";
+    } else {
+        $("error").textContent = "Incorrect password";
+    }
+}
 
-        website.style.display = "block";
+$("password").addEventListener("keydown", e => {
+    if (e.key === "Enter") checkPassword();
+});
 
-        passwordInput.value = "";
+/* BROWSER NAVIGATION */
 
-        error.textContent = "";
+function navigate() {
+    let v = $("url").value.trim();
 
-        urlInput.focus();
+    if (!v) return;
 
-      } else {
-
-        error.textContent =
-          "Incorrect password.";
-
-        passwordInput.value = "";
-
-        passwordInput.focus();
-
-      }
-
+    if (!/^https?:\/\//i.test(v)) {
+        v = "https://" + v;
     }
 
+    try {
+        let u = new URL(v);
 
-    /* ========================================================
-       NORMALIZE URL
-    ======================================================== */
+        if (!["http:", "https:"].includes(u.protocol)) return;
 
-    function normalizeURL(input) {
-
-      let url = input.trim();
-
-      if (!url) {
-        return null;
-      }
-
-
-      /*
-       * If the user enters something like:
-       *
-       * google.com
-       *
-       * automatically add HTTPS.
-       */
-
-      if (
-        !url.startsWith("http://") &&
-        !url.startsWith("https://")
-      ) {
-
-        url =
-          "https://" + url;
-
-      }
-
-      return url;
-
+        $("url").value = u.href;
+        $("frame").src = u.href;
+    } catch (e) {
+        alert("Invalid website address");
     }
+}
 
+$("url").addEventListener("keydown", e => {
+    if (e.key === "Enter") navigate();
+});
 
-    /* ========================================================
-       LOAD WEBSITE
-    ======================================================== */
+function reload() {
+    $("frame").src = $("frame").src;
+}
 
-    function loadWebsite() {
+function back() {
+    try {
+        $("frame").contentWindow.history.back();
+    } catch (e) {}
+}
 
-      const input =
-        urlInput.value;
+function forward() {
+    try {
+        $("frame").contentWindow.history.forward();
+    } catch (e) {}
+}
 
-      const url =
-        normalizeURL(input);
+function full() {
+    let f = $("iframe").firstElementChild;
 
-      if (!url) {
-        return;
-      }
-
-
-      /*
-       * Update URL input
-       */
-
-      urlInput.value = url;
-
-
-      /*
-       * Show loading overlay
-       */
-
-      loading.style.display = "flex";
-
-
-      /*
-       * Load iframe
-       */
-
-      webFrame.src = url;
-
+    if (!document.fullscreenElement) {
+        f.requestFullscreen?.();
+    } else {
+        document.exitFullscreen?.();
     }
+}
 
+/* DOCS SWITCHING */
 
-    /* ========================================================
-       IFRAME LOADED
-    ======================================================== */
+function toggleDocs() {
+    docsOpen = !docsOpen;
 
-    webFrame.addEventListener(
-      "load",
-      function () {
+    $("docs").style.display = docsOpen ? "block" : "none";
+    $("website").style.display = docsOpen ? "none" : "block";
+}
 
-        loading.style.display = "none";
+/* SETTINGS */
 
-      }
+function openSettings() {
+    $("keySettings").style.display = "block";
+    updateKeyDisplays();
+}
+
+function closeSettings() {
+    $("keySettings").style.display = "none";
+    recording = null;
+}
+
+function recordKey(action) {
+    recording = action;
+
+    $("keyMessage").textContent =
+        "Press your desired shortcut now...";
+}
+
+function updateKeyDisplays() {
+    ["switch", "close"].forEach(action => {
+        const b = keybinds[action];
+        let keys = [];
+
+        if (b.ctrl) keys.push("Ctrl");
+        if (b.alt) keys.push("Alt");
+        if (b.shift) keys.push("Shift");
+        if (b.key) keys.push(b.key.toUpperCase());
+
+        $(action === "switch" ? "switchDisplay" : "closeDisplay")
+            .textContent = keys.join(" + ");
+    });
+}
+
+function saveKeybinds() {
+    localStorage.setItem(
+        "browserKeybinds",
+        JSON.stringify(keybinds)
     );
 
+    updateKeyDisplays();
+}
 
-    /* ========================================================
-       RELOAD
-    ======================================================== */
+function resetKeys() {
+    keybinds = {
+        switch: {
+            ctrl: true,
+            alt: true,
+            shift: false,
+            key: ""
+        },
+        close: {
+            ctrl: true,
+            alt: false,
+            shift: false,
+            key: "w"
+        }
+    };
 
-    function reloadPage() {
+    saveKeybinds();
 
-      loading.style.display = "flex";
+    $("keyMessage").textContent = "Shortcuts reset!";
+}
 
-      /*
-       * Reload the iframe by assigning
-       * its current source again.
-       */
+/* SHORTCUT MATCHING */
 
-      webFrame.src =
-        webFrame.src;
+function shortcutMatches(e, b) {
+    return (
+        e.ctrlKey === b.ctrl &&
+        e.altKey === b.alt &&
+        e.shiftKey === b.shift &&
+        (
+            b.key
+                ? e.key.toLowerCase() === b.key
+                : e.key === "Control" || e.key === "Alt"
+        )
+    );
+}
 
-    }
+/* KEYBOARD HANDLER */
 
+function handleCustomKeys(e) {
+    if ($("login").style.display !== "none") return;
 
-    /* ========================================================
-       BACK
-    ======================================================== */
+    if (recording) {
+        e.preventDefault();
+        e.stopPropagation();
 
-    function goBack() {
+        if (["Control", "Alt", "Shift"].includes(e.key)) return;
 
-      try {
+        const newBind = {
+            ctrl: e.ctrlKey,
+            alt: e.altKey,
+            shift: e.shiftKey,
+            key: e.key.toLowerCase()
+        };
 
-        webFrame.contentWindow.history.back();
-
-      } catch (error) {
-
-        /*
-         * Cross-origin pages can prevent
-         * direct history access.
-         */
-
-        console.log(
-          "Browser history is not accessible for this page."
-        );
-
-      }
-
-    }
-
-
-    /* ========================================================
-       FORWARD
-    ======================================================== */
-
-    function goForward() {
-
-      try {
-
-        webFrame.contentWindow.history.forward();
-
-      } catch (error) {
-
-        console.log(
-          "Browser history is not accessible for this page."
-        );
-
-      }
-
-    }
-
-
-    /* ========================================================
-       FULLSCREEN
-    ======================================================== */
-
-    function toggleFullscreen() {
-
-      const frame =
-        document.querySelector(".iframe-wrapper");
-
-
-      /*
-       * Enter fullscreen
-       */
-
-      if (!document.fullscreenElement) {
-
-        if (frame.requestFullscreen) {
-
-          frame.requestFullscreen();
-
+        if (!newBind.ctrl && !newBind.alt && !newBind.shift) {
+            $("keyMessage").textContent =
+                "Include Ctrl, Alt, or Shift.";
+            return;
         }
 
-      }
-
-      /*
-       * Exit fullscreen
-       */
-
-      else {
-
-        if (document.exitFullscreen) {
-
-          document.exitFullscreen();
-
-        }
-
-      }
-
-    }
-
-
-    /* ========================================================
-       ESCAPE KEY
-    ======================================================== */
-
-    document.addEventListener(
-      "keydown",
-      function (event) {
-
-        /*
-         * Escape can close fullscreen.
-         */
+        const other = recording === "switch" ? "close" : "switch";
+        const old = keybinds[other];
 
         if (
-          event.key === "Escape" &&
-          document.fullscreenElement
+            old.ctrl === newBind.ctrl &&
+            old.alt === newBind.alt &&
+            old.shift === newBind.shift &&
+            old.key === newBind.key
         ) {
-
-          document.exitFullscreen();
-
+            $("keyMessage").textContent =
+                "That shortcut is already assigned.";
+            return;
         }
 
-      }
-    );
+        keybinds[recording] = newBind;
+        recording = null;
+
+        saveKeybinds();
+
+        $("keyMessage").textContent = "Shortcut saved!";
+        return;
+    }
+
+    if (e.repeat) return;
+
+    if (shortcutMatches(e, keybinds.switch)) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleDocs();
+        return;
+    }
+
+    if (shortcutMatches(e, keybinds.close)) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (docsOpen) {
+            toggleDocs();
+        } else {
+            window.close();
+        }
+    }
+}
+
+/* MAIN PAGE KEYBOARD EVENTS */
+
+document.addEventListener(
+    "keydown",
+    handleCustomKeys,
+    true
+);
+
+/* SAME-ORIGIN IFRAME SUPPORT */
+
+function attachFrameShortcut() {
+    try {
+        const frameDoc = $("frame").contentWindow.document;
+
+        frameDoc.addEventListener(
+            "keydown",
+            handleCustomKeys,
+            true
+        );
+
+    } catch (e) {
+        // Cross-origin iframe restrictions.
+    }
+}
+
+$("frame").addEventListener("load", attachFrameShortcut);
+
+/* INITIALIZE */
+
+updateKeyDisplays();
 
 
-    /* ========================================================
-       CLEAR LOGIN ERROR WHILE TYPING
-    ======================================================== */
-
-    passwordInput.addEventListener(
-      "input",
-      function () {
-
-        error.textContent = "";
-
-      }
-    );
-
-
-    /* ========================================================
-       SELECT URL WHEN CLICKING THE BAR
-    ======================================================== */
-
-    urlInput.addEventListener(
-      "focus",
-      function () {
-
-        /*
-         * Select the complete URL so
-         * the user can quickly replace it.
-         */
-
-        setTimeout(() => {
-
-          urlInput.select();
-
-        }, 0);
-
-      }
-    );
-
-  </script>
+</script>
 
 </body>
 </html>
